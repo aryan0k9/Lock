@@ -72,7 +72,11 @@ fun HomeScreen() {
         },
         floatingActionButton = {
             if (selected.isEmpty()) ExtendedFloatingActionButton(
-                onClick = { if (hasAccess()) Nav.screen = Screen.Picker else needAccess = true },
+                onClick = {
+                    if (Updater.info?.required == true) Updater.ask()
+                    else if (hasAccess()) Nav.screen = Screen.Picker
+                    else needAccess = true
+                },
             ) {
                 Icon(painterResource(R.drawable.ic_add), null)
                 Spacer(Modifier.width(12.dp))
@@ -81,6 +85,7 @@ fun HomeScreen() {
         },
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
+            UpdateBanner()
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp)) {
                 Filter.entries.forEach { f ->
                     FilterChip(filter == f, { filter = f; selected = emptySet() }, { Text(stringResource(f.label)) })

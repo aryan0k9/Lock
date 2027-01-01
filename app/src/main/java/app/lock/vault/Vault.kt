@@ -35,6 +35,7 @@ class LockApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Vault.init(this)
+        Updater.init(this)
     }
 }
 

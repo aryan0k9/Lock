@@ -48,4 +48,12 @@
     <string name="no_app">No app on this phone can open this file</string>
     <string name="open_info">Opens in another app. That app may keep its own copy.</string>
     <string name="access_info_old">To hide a file, Lock must be able to remove the original from your phone. Allow storage access on the next screen.</string>
+    <string name="update">Update</string>
+    <string name="later">Later</string>
+    <string name="update_title">Lock %1$s is available</string>
+    <string name="update_required">Update to Lock %1$s is required</string>
+    <string name="update_required_info">Until you update, you cannot hide new files. You can still view and unhide the files you have.</string>
+    <string name="update_safe">Your PIN and hidden files stay as they are.</string>
+    <string name="update_failed">The update did not work: %1$s</string>
+    <string name="update_bad">the downloaded file is not correct</string>
 </resources>

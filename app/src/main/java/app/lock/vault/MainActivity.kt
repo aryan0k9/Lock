@@ -56,10 +56,16 @@ class MainActivity : ComponentActivity() {
                         is Screen.Viewer -> ViewerScreen(s)
                     }
                     WorkDialogs()
+                    if (Vault.master != null && Nav.screen == Screen.Home) UpdateDialog()
                   }
                 }
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Updater.check()
     }
 
     /** Leaving the app in any way locks it. */

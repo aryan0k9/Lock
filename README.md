@@ -17,7 +17,13 @@ An Android app that hides photos, videos and files behind a PIN. Works on Androi
 3. Open Lock, choose a PIN (4 to 12 digits) and enter it again.
 4. Tap **Hide**, then **Open settings**, and turn on **All files access** for Lock. Without it, Lock cannot remove the originals. On Android 10 and older, tap **Allow** instead.
 
-To update, install the newer `Lock.apk` over the old one. Your PIN and hidden files stay.
+### Updates
+
+From version 1.3, Lock tells you when a newer version is out. Tap **Update**, then **Update** again on Android's own screen. The first time, Android asks you to allow installs from Lock. Your PIN and hidden files stay.
+
+Some updates are required. Until you install one, you cannot hide new files, but you can always view and unhide the files you have.
+
+On version 1.2 or older, install the newer `Lock.apk` over the old one once.
 
 ## Use
 
@@ -42,7 +48,9 @@ Lock locks itself as soon as you leave it. After 5 wrong PINs you have to wait b
 
 ## How it works
 
-Each file is encrypted with AES-256-GCM, given a random name without an extension, and kept in the app's private storage. The original is deleted only after the encrypted copy has been read back and verified. The key is protected by your PIN and by the phone's Keystore. The app has no internet permission.
+Each file is encrypted with AES-256-GCM, given a random name without an extension, and kept in the app's private storage. The original is deleted only after the encrypted copy has been read back and verified. The key is protected by your PIN and by the phone's Keystore.
+
+**Internet use:** Lock goes online only to read [`update.json`](update.json) from GitHub, at most once an hour while you use it, and to download a new `Lock.apk` when you tap Update. It sends nothing about you or your files. Like any website, GitHub can see your IP address.
 
 ## हिंदी
 
@@ -59,7 +67,15 @@ Each file is encrypted with AES-256-GCM, given a random name without an extensio
 3. Lock खोलें, 4 से 12 अंक का PIN चुनें और वही दोबारा डालें।
 4. **छिपाएँ** दबाएँ, फिर **सेटिंग खोलें**, और Lock के लिए **All files access** चालू करें। Android 10 या पुराने फोन में बस **Allow** दबाएँ।
 
-नया version पुराने के ऊपर ही install करें। PIN और छिपी फाइलें बनी रहेंगी।
+### Update कैसे करें
+
+Version 1.3 से Lock खुद बताता है कि नया version आ गया है। **अपडेट करें** दबाएँ, फिर Android की screen पर **Update** दबाएँ। पहली बार Android, Lock से install करने की अनुमति माँगेगा। PIN और छिपी फाइलें बनी रहेंगी।
+
+कुछ अपडेट ज़रूरी होते हैं। उन्हें install करने तक नई फाइलें नहीं छिपा सकेंगे, पर पहले से छिपी फाइलें हमेशा देख और वापस ला सकते हैं।
+
+Version 1.2 या पुराना है तो नई `Lock.apk` एक बार खुद पुराने के ऊपर install करें।
+
+Lock internet का इस्तेमाल सिर्फ नया version देखने और उसे डाउनलोड करने के लिए करता है। आपकी फाइलें कहीं नहीं भेजी जातीं।
 
 ### इस्तेमाल कैसे करें
 
@@ -81,3 +97,5 @@ Each file is encrypted with AES-256-GCM, given a random name without an extensio
 Needs JDK 17 and the Android SDK.
 
     ./gradlew assembleDebug
+
+To publish a new version, raise `versionCode` and `versionName` in `app/build.gradle.kts`, commit, then run `./release.sh`. The notes at the top of the script explain it.

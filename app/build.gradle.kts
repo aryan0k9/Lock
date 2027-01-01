@@ -17,8 +17,15 @@ android {
         applicationId = "app.lock.vault"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
+
+        // Testing the updater: -PtestCode=99 -PtestName=9.9 -PupdateBase=http://10.0.2.2:8000
+        findProperty("testCode")?.let { versionCode = it.toString().toInt() }
+        findProperty("testName")?.let { versionName = it.toString() }
+        val base = findProperty("updateBase")
+        buildConfigField("String", "UPDATE_INFO", "\"${base ?: "https://raw.githubusercontent.com/aryan0k9/Lock/main"}\"")
+        buildConfigField("String", "UPDATE_APK", "\"${base ?: "https://github.com/aryan0k9/Lock/releases/download"}\"")
     }
     signingConfigs {
         if (signingFile.exists()) create("release") {
