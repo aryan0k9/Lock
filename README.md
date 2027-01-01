@@ -19,7 +19,7 @@ An Android app that hides photos, videos and files behind a PIN. Works on Androi
 
 ### Updates
 
-From version 1.3, Lock tells you when a newer version is out. Tap **Update**, then **Update** again on Android's own screen. The first time, Android asks you to allow installs from Lock. Your PIN and hidden files stay.
+From version 1.3, Lock tells you when a newer version is out. Tap **Update**, then **Update** again on Android's own screen. The first time, Android asks you to allow installs from Lock. Play Protect may also ask to scan the app: let it finish, because leaving that screen cancels the update. If that happens, tap **Update** again. Your PIN and hidden files stay.
 
 Some updates are required. Until you install one, you cannot hide new files, but you can always view and unhide the files you have.
 
@@ -69,7 +69,7 @@ Each file is encrypted with AES-256-GCM, given a random name without an extensio
 
 ### Update कैसे करें
 
-Version 1.3 से Lock खुद बताता है कि नया version आ गया है। **अपडेट करें** दबाएँ, फिर Android की screen पर **Update** दबाएँ। पहली बार Android, Lock से install करने की अनुमति माँगेगा। PIN और छिपी फाइलें बनी रहेंगी।
+Version 1.3 से Lock खुद बताता है कि नया version आ गया है। **अपडेट करें** दबाएँ, फिर Android की screen पर **Update** दबाएँ। पहली बार Android, Lock से install करने की अनुमति माँगेगा। Play Protect ऐप को scan करने के लिए पूछ सकता है: उसे पूरा होने दें, बीच में screen छोड़ने पर अपडेट रद्द हो जाता है। ऐसा हो तो दोबारा **अपडेट करें** दबाएँ। PIN और छिपी फाइलें बनी रहेंगी।
 
 कुछ अपडेट ज़रूरी होते हैं। उन्हें install करने तक नई फाइलें नहीं छिपा सकेंगे, पर पहले से छिपी फाइलें हमेशा देख और वापस ला सकते हैं।
 
