@@ -1,0 +1,8 @@
+{
+  "versionCode": 4,
+  "versionName": "1.3",
+  "requiredBelow": 0,
+  "sha256": "2863c031c2a6b02ebdcf28b2e7e9f3792f8bc7a832e15146ae206aa9e8c765ed",
+  "notes": "Lock now tells you when a new version is out and installs it from inside the app.",
+  "notes_hi": "अब Lock खुद बताएगा कि नया version आया है, और ऐप के अंदर से ही अपडेट हो जाएगा।"
+}
